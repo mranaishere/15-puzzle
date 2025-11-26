@@ -1,43 +1,64 @@
+# Expired Domain Auction Tool
 
-<h1 align="center">
-<a href="https://github.com/imshubhamsingh/15-puzzle">
-<img src="https://raw.githubusercontent.com/imshubhamsingh/15-puzzle/master/screenshots/game-logo.png" alt="15Puzzle" width="200"/></a><br/><br/>
-15 Puzzle 
-<img src="https://img.shields.io/badge/style-%F0%9F%92%85%20styled--components-orange.svg?colorB=daa357&colorA=db748e" />
-</h1>
-<h4 align="center">My first Game using React.js</h4>
-<p align="center">
-</p>
+A single-pane dashboard for monitoring expired domain auctions from GoDaddy, Namecheap, DropCatch and other marketplaces. Quickly filter by price, traffic, authority or TLD, spot high quality inventory, and jump directly into each auction before the timer runs out.
 
-> This is a classic _15_-_puzzle_. To play you first scramble the tiles and then try to put them back in order. To move a tile you simply click on it
+![Dashboard screenshot](./screenshots/game-logo.png)
 
-<h1 align="center">
-<img src="https://raw.githubusercontent.com/imshubhamsingh/15-puzzle/master/screenshots/1.png" alt="15Puzzle" width="729px"/>
-</h1>
+## Key features
+- **Unified inventory** – aggregates marketplace feeds and normalises price, metrics and timing data.
+- **Powerful filtering** – keyword search, min/max price, traffic, authority and TLD chips.
+- **Marketplace toggles** – enable/disable GoDaddy, Namecheap or DropCatch with one click to focus on your strategy.
+- **Opportunity scoring** – lightweight score combines authority, traffic, backlinks and price.
+- **Insight cards** – live statistics for total matches, average price, high-authority counts and 24h expirations.
+- **API-first design** – swapping the mocked data with production APIs only requires updating one config file.
 
+## Getting started
+```bash
+npm install
+npm start
+```
+Parcel will boot the dev server at `http://localhost:1234`.
 
-## Gameplay
+## Configuring marketplace APIs
+Marketplace metadata lives in `src/config/marketplaceConfig.js`. Each entry includes the label, documentation link, latency expectations and the key that maps to our sample data. To wire up real APIs:
 
-<h1 align="center">
-<img src="https://raw.githubusercontent.com/imshubhamsingh/15-puzzle/master/screenshots/game.gif" width="500px"/>
-</h1>
+1. Replace `apiUrl: null` with the authenticated endpoint for the marketplace.
+2. Add required headers or query params (tokens, partner IDs, etc.).
+3. Ensure the remote payload returns an array or an object with an `auctions` field. Each item should contain fields similar to the following sample:
+   ```json
+   {
+     "domain": "brandpulse.com",
+     "price": 1240,
+     "bids": 12,
+     "traffic": 2800,
+     "authority": 32,
+     "endsAt": "2025-11-26T18:40:00Z",
+     "marketplaceUrl": "https://auctions.godaddy.com/..."
+   }
+   ```
+4. Restart the dev server. When live data is flowing, the yellow "Sample data" warnings disappear automatically.
 
->The app uses React.js alpha API likes hooks etc..
-## Development
+Until real APIs are available the app falls back to curated sample payloads defined in `src/data/sampleAuctions.js`, while still simulating network latency and error handling.
 
-### Run app
+## Project layout
+```
+src/
+├─ App.jsx                      # Root component, renders the dashboard
+├─ assets/styles/app.scss       # Global layout and theme styles
+├─ config/marketplaceConfig.js  # Marketplace metadata & docs links
+├─ data/sampleAuctions.js       # Mocked marketplace payloads
+├─ features/auction-dashboard/
+│  ├─ AuctionDashboard.jsx      # Page-level composition
+│  ├─ components/               # Header, filters, stats, table, status banner
+│  └─ hooks/                    # Data loading & filter state hooks
+└─ services/auctionApi.js       # Fetches + normalises auction data
+```
 
-1. Clone repo ```git@github.com:imshubhamsingh/15-puzzle.git```
-2. ```cd 15-puzzle```
-3. ```npm install && npm start  ```
+## Next steps
+- Persist user filters (localStorage) so preferred criteria stick between sessions.
+- Add watchlists/alerts for domains that match target metrics.
+- Plug in real APIs (GoDaddy Auctions, Namecheap Marketplace, DropCatch) via the config file.
+- Export filtered results as CSV for deeper analysis.
 
-
-<h3 align="center">or</h3>
-
-View a live demo of this project on [netlify](https://15puzzle.netlify.com)
-
-
-
-## License [![License](https://img.shields.io/github/license/hyperium/hyper.svg)](https://github.com/imshubhamsingh/15-puzzle/blob/master/LICENSE)
-
-Copyright (c) 2018 Shubham Singh, This software is licensed under the [MIT License](https://github.com/imshubhamsingh/15-puzzle/blob/master/LICENSE).
+## License
+MIT © Shubham Singh

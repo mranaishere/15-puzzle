@@ -1,22 +1,13 @@
-import React, { PureComponent } from 'react';
-import { BrowserRouter, Route, Redirect } from 'react-router-dom';
+import React from 'react';
 
-import '@Styles/App.scss';
+import '@Styles/app.scss';
 
-import { Home } from '@Pages';
-import { GameFactory } from '@Elements';
+import AuctionDashboard from './features/auction-dashboard/AuctionDashboard';
 
-export default class App extends PureComponent {
-  render() {
-    return (
-      <BrowserRouter>
-        <GameFactory>
-          <div className="app">
-            <Route exact path="/" component={Home} />
-            <Route render={() => <Redirect to="/" />} />
-          </div>
-        </GameFactory>
-      </BrowserRouter>
-    );
-  }
-}
+const App = () => (
+  <div className="app-shell">
+    <AuctionDashboard />
+  </div>
+);
+
+export default App;
